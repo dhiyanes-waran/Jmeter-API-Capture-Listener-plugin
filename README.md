@@ -1,18 +1,14 @@
-## Getting Started
+# Jmeter-API-Capture-Listener-plugin
+Apache JMeter listener that automatically captures live browser network activity (XHR, Fetch APIs, and static resources) along with navigation telemetry for WebDriver Sampler scripts using the Chrome DevTools Protocol (CDP)—no manual initialization or script changes required.
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+helping pinpoint slow APIs, heavy resources, and rendering bottlenecks without modifying your test scripts.
 
-## Folder Structure
+Hooks directly into WebDriver Sampler execution to capture requests across any website with no Groovy boilerplate.
 
-The workspace contains two folders by default, where:
+Logs Method, Status, Duration (ms), URL, Current URL, ResourceType, and IsAPI flags for XHR, Fetch, scripts, CSS, images, and links.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+Captures DOM Loaded (ms), Load Time (ms), JS Heap (MB), and Total Resources, and exports them to JMeter variables (DCL_MS, LOAD_MS, JS_HEAP_MB, RESOURCE_COUNT, API_COUNT).
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Includes a toggleable 500-row FIFO ring buffer with batched updates and O(1) summary stats to prevent listener freezing during long multi-iteration runs.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Supports live Transaction, API URL, and RegEx filtering in the GUI while streaming every captured row to a thread-safe CSV file.
